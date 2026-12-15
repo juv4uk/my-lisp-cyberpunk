@@ -8,9 +8,9 @@
 
 **Переваги ВОЛЬНОСТІ:** свобода користування/вивчення/зміни/творення; взаємність волі; симетрія автора й користувача; відмова від влади над наступником; більше можливостей, менше залежності; простий людський виклад. Це цінності, не нові юридичні гарантії.
 
-Не називай ВОЛЬНІСТЬ MIT/GPL/Apache, copyleft, public domain, OSI-approved або стандартним SPDX ID (`LicenseRef-Volnist` — власний LicenseRef). Не домислюй патент, warranties, liability, termination, sublicensing, source disclosure, share-alike або галузеві обмеження; не перенось архівні VEPL/HFL-пункти у чинний LICENSE.
+Не називай ВОЛЬНІСТЬ MIT/GPL/Apache, copyleft, public domain, OSI-approved або стандартним SPDX ID (`LicenseRef-VOLNOSTI` — власний LicenseRef). Не домислюй патент, warranties, liability, termination, sublicensing, source disclosure, share-alike або галузеві обмеження; не перенось архівні VEPL/HFL-пункти у чинний LICENSE.
 
-Не змінюй LICENSE/VOLNOST.md без прямого рішення власника. Зберігай чужі LICENSE, copyright, SPDX, NOTICE та provenance. Перед копіюванням перевір origin, автора, commit, умови та scope; невідоме = `BLOCKED / ASK-OWNER`.
+Не змінюй LICENSE/VOLNOSTI.md без прямого рішення власника. Зберігай чужі LICENSE, copyright, SPDX, NOTICE та provenance. Перед копіюванням перевір origin, автора, commit, умови та scope; невідоме = `BLOCKED / ASK-OWNER`.
 
 
 
