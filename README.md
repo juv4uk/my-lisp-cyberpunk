@@ -27,7 +27,7 @@ Documentation entry point: [`CURRENT.md`](CURRENT.md).
 проти pinned RED4ext SDK, завантажує host-neutral WSM runtime DLL, створює
 Lisp-сесію та виконує один read-only вертикальний зріз через RED4ext log.
 
-**Мета:** REPL / скрипти my-lisp у Cyberpunk 2077 (аналогія CET/Lua, шлях RED4ext).
+**Мета:** REPL / скрипти SENS у Cyberpunk 2077 (історична назва мови — `my-lisp`; аналогія CET/Lua, шлях RED4ext).
 
 ## Host runtime (міграція 2026-09-11, Phase C+D завершені)
 
@@ -50,7 +50,7 @@ cargo test --target x86_64-pc-windows-msvc
 
 - v0 = **fixed host-dispatch**, без closures/callback-реєстрації.
 - Цей репозиторій володіє Cyberpunk-specific RED4ext кодом **і** host-runtime DLL.
-- Семантика мови — лише **[my-lisp](https://github.com/juv4uk/sens)**.
+- Семантика мови — лише **[SENS](https://github.com/juv4uk/sens)** (історична назва — `my-lisp`).
 - Self-hosting Lisp→asm — **[wsm-my-lisp](https://github.com/juv4uk/wsm-my-lisp)** (не Rust eval).
 - Компіляція офлайн — **[cml](https://github.com/juv4uk/cml)**.
 
@@ -62,6 +62,8 @@ cargo test --target x86_64-pc-windows-msvc
 ## Права та ВОЛЬНОСТІ
 
 Канонічний текст у [LICENSE](LICENSE) — п'ять речень ВОЛЬНОСТЕЙ. Він виражає свободу користування, вивчення, зміни й творення нового, пам'ятання про волю іншого, недопущення панування над наступниками та прагнення залишати більше можливостей і менше залежності.
+
+Реєстр сторонніх компонентів, авторів, джерел та умов: [NOTICE-third-party.md](NOTICE-third-party.md). Для pinned `RED4ext.SDK` там наведено точний upstream, Copyright і MIT-умови.
 
 **Авторська робота власника — під ВОЛЬНОСТЯМИ; чужа — під її власною ліцензією.** Upstream, форки, дзеркала, імпортовані дерева, бібліотеки, залежності, сторонні тексти, дані, моделі, медіа та інші запозичення зберігають свої LICENSE, COPYING, NOTICE, SPDX, copyright й атрибуцію. Сам факт розміщення в нашому репозиторії не змінює походження.
 
