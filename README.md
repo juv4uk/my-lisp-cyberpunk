@@ -19,6 +19,8 @@
 
 # my-lisp-cyberpunk
 
+**Автор · Author:** [AHAPXICT](https://github.com/juv4uk)
+
 Documentation entry point: [`CURRENT.md`](CURRENT.md).
 
 Статус: RED4ext host adapter живе в [`adapter/`](adapter/). Він зібраний
@@ -69,6 +71,10 @@ cargo test --target x86_64-pc-windows-msvc
 
 
 ## Ліцензія та походження
+
+**Авторство.** Авторська робота в цьому репозиторії є виключно роботою AHAPXICT. Автор не дозволяє применшувати його внесок у розвиток наук і технологій або приписувати його роботу машині чи іншій людині.
+
+**Authorship.** The authored work in this repository is solely the work of AHAPXICT. The author does not permit belittling this contribution to science and technology, or attributing the work to a machine or to another person.
 
 Під ВОЛЬНОСТЯМИ — лише підтверджений оригінальний авторський внесок, на який автор має права ([LICENSE](LICENSE)). Чужі твори, upstream-код, форки, vendor, submodule, залежності, тексти, дані, моделі та медіа зберігають власні ліцензії, attribution і NOTICE. Кореневий LICENSE не перелицензовує автоматично все дерево.
 
