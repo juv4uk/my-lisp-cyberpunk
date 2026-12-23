@@ -21,6 +21,8 @@
 
 **Автор · Author:** [AHAPXICT](https://github.com/juv4uk)
 
+**Виправлення атрибуції:** машина й програмний інструмент не є автором чи співавтором. Деталі та аудит історичних підписів: [AUTHORSHIP-CORRECTION.md](AUTHORSHIP-CORRECTION.md).
+
 Documentation entry point: [`CURRENT.md`](CURRENT.md).
 
 Статус: RED4ext host adapter живе в [`adapter/`](adapter/). Він зібраний
