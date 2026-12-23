@@ -27,7 +27,7 @@ Documentation entry point: [`CURRENT.md`](CURRENT.md).
 проти pinned RED4ext SDK, завантажує host-neutral WSM runtime DLL, створює
 Lisp-сесію та виконує один read-only вертикальний зріз через RED4ext log.
 
-**Мета:** REPL / скрипти my-lisp у Cyberpunk 2077 (аналогія CET/Lua, шлях RED4ext).
+**Мета:** REPL / скрипти SENS у Cyberpunk 2077 (аналогія CET/Lua, шлях RED4ext); назва `my-lisp` лишається історичною назвою runtime та частини шляхів.
 
 ## Host runtime (міграція 2026-09-11, Phase C+D завершені)
 
@@ -50,7 +50,7 @@ cargo test --target x86_64-pc-windows-msvc
 
 - v0 = **fixed host-dispatch**, без closures/callback-реєстрації.
 - Цей репозиторій володіє Cyberpunk-specific RED4ext кодом **і** host-runtime DLL.
-- Семантика мови — лише **[my-lisp](https://github.com/juv4uk/sens)**.
+- Семантична влада мови належить лише **[SENS](https://github.com/juv4uk/sens)**; назва `my-lisp` у старих runtime-шляхах є історичною.
 - Self-hosting Lisp→asm — **[wsm-my-lisp](https://github.com/juv4uk/wsm-my-lisp)** (не Rust eval).
 - Компіляція офлайн — **[cml](https://github.com/juv4uk/cml)**.
 
@@ -72,7 +72,7 @@ cargo test --target x86_64-pc-windows-msvc
 
 ## Ліцензія та походження
 
-Чужі твори, їхні автори й умови: [NOTICE-third-party.md](NOTICE-third-party.md).
+Чужі твори, їхні автори й умови: [NOTICE-third-party.md](NOTICE-third-party.md). Додатковий перелік сторонніх компонентів і ліцензій: [NOTICE](NOTICE).
 
 **Авторство.** Авторська робота в цьому репозиторії є виключно роботою AHAPXICT. Автор не дозволяє применшувати його внесок у розвиток наук і технологій або приписувати його роботу машині чи іншій людині.
 
