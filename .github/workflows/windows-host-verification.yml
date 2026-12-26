@@ -209,6 +209,10 @@ jobs:
       - name: Build release adapter
         run: cmake --build adapter/build --config Release --parallel 4
 
+      - name: Test local-game deployment in a disposable directory
+        shell: pwsh
+        run: ./tools/tests/Install-LocalGame.Tests.ps1
+
       - name: Test generated host-operation registry
         run: ctest --test-dir adapter/build -C Release --output-on-failure
 

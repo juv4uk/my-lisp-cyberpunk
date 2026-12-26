@@ -2,43 +2,47 @@ $ErrorActionPreference = 'Stop'
 
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $installer = Join-Path $repoRoot 'tools/Install-LocalGame.ps1'
-$gameRoot = 'D:\games\Cyberpunk 2077 v.2.31 (2020)\Cyberpunk 2077'
 
-$plan = & $installer -GameDir $gameRoot -WhatIf
-$actual = @($plan | Where-Object { $_.PSObject.Properties.Name -contains 'Name' } | ForEach-Object Name)
-
-foreach ($expected in @(
-    'adapter DLL',
-    'host runtime DLL',
-    'Lisp scenarios',
-    'NeuralDeck Redscript'
-)) {
-    if ($actual -notcontains $expected) {
-        throw "Dry-run deployment did not include $expected"
-    }
-}
-
-Write-Host 'PASS: complete NeuralDeck payload is planned for deployment.'
-
+# The installer resolves GameDir before evaluating -WhatIf, so the test must
+# supply a real, disposable directory rather than an assumed local game path.
 $testGameRoot = Join-Path $env:TEMP "my-lisp-cyberpunk-install-test-$PID"
 try {
-    New-Item -ItemType Directory -Force (Join-Path $testGameRoot 'red4ext\\plugins\\wsm-my-lisp-cyberpunk-plugin') | Out-Null
-    New-Item -ItemType Directory -Force (Join-Path $testGameRoot 'r6\\scripts') | Out-Null
+    New-Item -ItemType Directory -Force -Path $testGameRoot | Out-Null
 
-    & $installer -GameDir $testGameRoot
+    $plan = & $installer -GameDir $testGameRoot -WhatIf
+    $actual = @($plan | Where-Object { $_.PSObject.Properties.Name -contains 'Name' } | ForEach-Object Name)
 
     foreach ($expected in @(
-        'red4ext\\plugins\\wsm-my-lisp-cyberpunk-plugin\\my-lisp-cyberpunk-plugin.dll',
-        'red4ext\\plugins\\wsm-my-lisp-cyberpunk-plugin\\wsm_my_lisp_cyberpunk_dll.dll',
-        'red4ext\\plugins\\wsm-my-lisp-cyberpunk-plugin\\scripts\\dispatcher.lisp',
-        'r6\\scripts\\NeuralDeck\\NeuralDeckOverlay.reds'
+        'adapter DLL',
+        'host runtime DLL',
+        'Lisp scenarios',
+        'NeuralDeck Redscript'
     )) {
-        if (-not (Test-Path -LiteralPath (Join-Path $testGameRoot $expected))) {
+        if ($actual -notcontains $expected) {
+            throw "Dry-run deployment did not include $expected"
+        }
+    }
+
+    Write-Host 'PASS: complete NeuralDeck payload is planned for deployment.'
+
+    # Exercise the real copy path only inside this disposable directory.
+    & $installer -GameDir $testGameRoot
+
+    $pluginRoot = Join-Path $testGameRoot 'red4ext\plugins\wsm-my-lisp-cyberpunk-plugin'
+    $expectedFiles = @(
+        (Join-Path $pluginRoot 'my-lisp-cyberpunk-plugin.dll'),
+        (Join-Path $pluginRoot 'wsm_my_lisp_cyberpunk_dll.dll'),
+        (Join-Path $pluginRoot 'scripts\dispatcher.lisp'),
+        (Join-Path $testGameRoot 'r6\scripts\NeuralDeck\NeuralDeckOverlay.reds')
+    )
+
+    foreach ($expected in $expectedFiles) {
+        if (-not (Test-Path -LiteralPath $expected -PathType Leaf)) {
             throw "Deployment did not copy $expected"
         }
     }
 
-    Write-Host 'PASS: complete NeuralDeck payload is installed.'
+    Write-Host 'PASS: complete NeuralDeck payload is installed in the disposable directory.'
 } finally {
     Remove-Item -LiteralPath $testGameRoot -Recurse -Force -ErrorAction SilentlyContinue
 }
