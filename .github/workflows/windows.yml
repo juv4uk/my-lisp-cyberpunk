@@ -28,3 +28,5 @@ jobs:
         run: cmake --build adapter/build --config Release --parallel 4
       - name: Run adapter witnesses
         run: ctest --test-dir adapter/build -C Release --output-on-failure
+      - name: Кирилиця в .ps1 мусить мати BOM UTF-8
+        run: python tools/tests/ps1-encoding-guard.py

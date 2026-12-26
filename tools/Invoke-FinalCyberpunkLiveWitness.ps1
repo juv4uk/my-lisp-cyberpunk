@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
   [Parameter(Mandatory)][string]$GameDir,
   [Parameter(Mandatory)][string]$BridgeArtifact,

@@ -1,4 +1,4 @@
-# Contract-only CI witness for #31's final physical one-file replay runner.
+﻿# Contract-only CI witness for #31's final physical one-file replay runner.
 # This test never launches Cyberpunk and must never emit live-cyberpunk evidence.
 $ErrorActionPreference = 'Stop'
 
