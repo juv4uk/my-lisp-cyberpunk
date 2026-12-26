@@ -36,7 +36,21 @@ def offenders() -> list[str]:
     return found
 
 
+def utf8_console() -> None:
+    """Windows-консоль кодує вивід у cp1252/cp1251 — український текст її валить.
+
+    Той самий клас, що й у .ps1 із кирилицею: краще перевести вивід на UTF-8,
+    ніж падати на власному повідомленні.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError, OSError):
+            pass
+
+
 def main() -> int:
+    utf8_console()
     found = offenders()
     if found:
         print("ПОМИЛКА: .ps1 із кирилицею без BOM — Windows PowerShell 5.1 прочитає як cp1251")
