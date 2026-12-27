@@ -1,0 +1,25 @@
+# Third-party notices
+
+The root [LICENSE](LICENSE) applies only to original author-owned work in this
+repository. Third-party components retain their own licenses, copyrights,
+notices, and provenance.
+
+## RED4ext.SDK
+
+- Component: `adapter/deps/red4ext.sdk` (Git submodule).
+- Upstream: https://github.com/WopsS/RED4ext.SDK
+- License: MIT.
+- Copyright: © 2020–present Octavian Dima.
+- Preserve the upstream `LICENSE.md` and `THIRD_PARTY_LICENSES.md` inside the
+  submodule.
+
+## Third-party material listed by RED4ext.SDK
+
+The upstream `THIRD_PARTY_LICENSES.md` identifies
+`GPUOpen-LibrariesAndSDKs/D3D12MemoryAllocator`, copyright © 2019–2025
+Advanced Micro Devices, Inc., under MIT terms. Its license text and notice
+remain in the upstream submodule.
+
+Other project submodules, including `host-runtime/external/sens` and
+`runtime/my-lisp`, retain their own project provenance and licensing. The
+root LICENSE does not replace or relicense them.
